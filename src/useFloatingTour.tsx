@@ -21,7 +21,7 @@ export interface TourStepDefinition {
   onAfterShow?: (step: TourStepDefinition, index: number) => void;
 }
 
-// ✅ Hook to manage tour state
+// Hooks to manage tour state
 export function useFloatingTour(initialSteps: TourStepDefinition[] = []) {
   const [steps, setSteps] = useState(initialSteps);
   const [currentStepIndex, setCurrentStepIndex] = useState(-1);
@@ -66,7 +66,7 @@ export function useFloatingTour(initialSteps: TourStepDefinition[] = []) {
   };
 }
 
-// ✅ Floating UI popover component
+// floating ui component that renders popover to the next target
 export function FloatingTourPopover({
   step,
   onNext,
@@ -78,6 +78,7 @@ export function FloatingTourPopover({
   onPrev: () => void;
   onClose: () => void;
 }) {
+  // reference to the popover and arrow dom elements
   const popoverRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLDivElement>(null);
 
@@ -90,6 +91,8 @@ export function FloatingTourPopover({
         : step.target;
 
     if (!targetEl || !popoverRef.current) return;
+
+    // update position function: using composite position to cxalculate exact popover coordinates.
 
     const updatePosition = () => {
       computePosition(targetEl, popoverRef.current!, {
@@ -106,6 +109,8 @@ export function FloatingTourPopover({
           top: `${y}px`,
           position: "absolute",
         });
+
+        //arrow position: position the small arrow to point at the target
 
         const { x: arrowX, y: arrowY } = middlewareData.arrow || {};
         if (arrowRef.current) {
@@ -134,6 +139,8 @@ export function FloatingTourPopover({
         }
       });
     };
+
+    // to automatically update ppsition on scroll, rezise and DOM changes
 
     const cleanup = autoUpdate(targetEl, popoverRef.current!, updatePosition);
     return () => cleanup();
