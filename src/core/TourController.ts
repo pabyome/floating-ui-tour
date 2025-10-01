@@ -30,7 +30,7 @@ import {
         defaultOffset: 10,
         popoverClass: 'v-tour__popover',
         arrowClass: 'v-tour__arrow',
-        padding: 8,
+        padding: 8,   
         highlightTarget: true,
         highlightClass: 'v-tour__highlighted-target',
         overlayClass: 'v-tour__overlay',
